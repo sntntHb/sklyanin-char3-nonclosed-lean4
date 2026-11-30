@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Graded Isomorphism Classification of Three-Generator Sklyanin Algebras\\
+in Characteristic 3 and Over Fields Without Cube Roots of Unity in Lean 4}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $K$ be a field and $(p : q : r) \in \mathbb{P}^2(K)$. The three-generator Sklyanin algebra $Q_{p,q,r}(K)$ is the quadratic $K$-algebra on generators $x, y, z$ subject to $r x^2 + p y z + q z y = 0$, $r y^2 + p z x + q x z = 0$, and $r z^2 + p x y + q y x = 0$. Iyudu and Shkarin (\texttt{arXiv:2108.06290}) classified $Q_{p,q,r}(K)$ when $\mathrm{char}\,K \neq 3$ and $K$ contains a nontrivial cube root of unity $\theta$, explicitly leaving open: (i) $\mathrm{char}\,K = 3$, and (ii) $\mathrm{char}\,K \neq 3$ when $K$ contains no $\theta \neq 1$ with $\theta^3 = 1$ (Problem \texttt{ORB-PHYS-69} in OpenProblemBench, \texttt{arXiv:2610.11118v1}).
+
+We give a complete explicit parameter-space classification in both open regimes and settle the Galois descent ($K$-form) problem. When $K$ has no nontrivial cube root of unity, the degenerate $3$-torsion locus collapses to $(1:1:1)$ and separates cleanly from the regular strata; in $\mathrm{char}\,K = 3$, $1$-dimensional representations isolate Stratum~A ($r=0$, $3$ points), Stratum~B ($p+q+r=0, r\neq 0$, $1$ point $[1:1:1]$), and Main Stratum ($0$ points), with Stratum~A and Stratum~B governed by $q' = q \lor q q' = 1$ and the Main Stratum governed solely by $(a',b') = (a,b) \lor (a',b') = (b,a)$. When $\mathrm{char}\,K \neq 3$ and $K$ lacks $\theta$, the $216$-element Hessian group over $K(\theta)$ collapses over $K$ to scalar multiples of $S_3$, again reducing Main Stratum isomorphism to $(a',b') = (a,b) \lor (b,a)$ and proving explicit nontrivial $K$-forms $Q_{a,a,1}(K) \not\cong_K Q_{(1-a)/(2a+1),(1-a)/(2a+1),1}(K)$ despite geometric $K(\theta)$-isomorphism. All theorems are machine-checked in pure Lean~4 (\texttt{v4.36.0} core, 6,392 lines, 823 declarations, zero imports, zero \texttt{sorry}) alongside pure-stdlib Python checks.
+\end{abstract}
+
+\section{Preliminaries and Strata Over Fields Without Cube Roots of Unity}
+
+Two quadratic algebras $Q_{p,q,r}(K)$ and $Q_{p',q',r'}(K)$ are graded isomorphic ($\mathrm{GradedIso}\;K\;p\;q\;r\;p'\;q'\;r'$) iff there exist $M, C \in \mathrm{GL}_3(K)$ transforming the $3$-dimensional relation space of $Q_{p,q,r}$ linearly onto that of $Q_{p',q',r'}$. Write $\mathrm{NoCubeRoot1}(K)$ for $\forall \theta \in K,\, \theta^3 = 1 \implies \theta = 1$. Whenever $\mathrm{char}\,K = 3$, $\theta^3 - 1 = (\theta - 1)^3$, so $\mathrm{NoCubeRoot1}(K)$ holds automatically (\texttt{char3\_noCubeRoot1}).
+
+Over any $K$ satisfying $\mathrm{NoCubeRoot1}(K)$, the degenerate locus separates cleanly over $K$: $(0:0:1)$, $(1:0:0) \cong (0:1:0)$, $(1:1:1)$, and (when $\mathrm{char}\,K \neq 2, 3$) $(1:1:-2)$ are pairwise non-isomorphic over $K$, even though Fourier substitution over the quadratic extension $K(\theta) = K[t]/(t^2+t+1)$ yields $Q_{0,0,1} \cong_{K(\theta)} Q_{1,1,1}$ and $Q_{1,1,0} \cong_{K(\theta)} Q_{1,1,-2}$ (\texttt{gradedIso\_001\_111\_over\_KTheta}, \texttt{gradedIso\_110\_11m2\_over\_KTheta}).
+
+\section{Regime I ($\mathrm{char}\,K = 3$)}
+
+In characteristic~$3$, the locus $p^3 = q^3 = r^3$ reduces to $p = q = r$. We establish three pairwise separated regular strata (\texttt{not\_gradedIso\_r0\_main\_char3}, \texttt{not\_gradedIso\_sum0\_main\_char3}, \texttt{not\_gradedIso\_r0\_sum0\_char3}) distinguished by the count of $1$-dimensional representations in $\mathbb{P}^2(K)$ ($0$ on Main Stratum, $1$ at $[1:1:1]$ on Stratum~B, $3$ coordinate points on Stratum~A).
+
+\begin{theorem}[Regime I Classification; \texttt{quantumPoly\_iso\_iff}, \texttt{char3\_sum0\_iso\_iff}, \texttt{char3\_M1\_iso\_iff}]
+Over any field $K$ with $\mathrm{char}\,K = 3$:
+\begin{enumerate}
+  \item \textbf{Stratum~A ($r = 0$, $pq \neq 0$):} $Q_{1,-1,0} \not\cong Q_{1,q,0}$ for $q \neq -1$, and for $q, q' \notin \{0, -1\}$,
+  \[
+  Q_{1,q,0}(K) \cong Q_{1,q',0}(K) \iff q' = q \;\lor\; q q' = 1.
+  \]
+  \item \textbf{Stratum~B ($p+q+r = 0$, $r \neq 0$, $(p:q:r) \neq (1:1:1)$):} $Q_{0,1,-1} \not\cong Q_{1,q,-1-q}$ for $q \notin \{0,-1\}$, and for $q, q' \notin \{0, 1, -1\}$, unipotent triangularization yields $2 F^3 \alpha (1 - \alpha^2) = 0$ and
+  \[
+  Q_{1,q,-1-q}(K) \cong Q_{1,q',-1-q'}(K) \iff q' = q \;\lor\; q q' = 1.
+  \]
+  \item \textbf{Main Stratum ($a+b+1 \neq 0$, $(a,b) \neq (0,0)$):} Polarizing the characteristic-$3$ point cubic $P_{a,b,1}(v) = (a^3+b^3+1)v_0 v_1 v_2 - ab(v_0^3+v_1^3+v_2^3)$ forces any isomorphism matrix $M$ to factor as $P D$ ($P \in S_3$, $D$ diagonal), yielding
+  \[
+  Q_{a,b,1}(K) \cong Q_{a',b',1}(K) \iff (a' = a \land b' = b) \;\lor\; (a' = b \land b' = a).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Regime II ($\mathrm{char}\,K \neq 3$, $\mathrm{NoCubeRoot1}(K)$) and $K$-Forms}
+
+When $\mathrm{char}\,K \neq 3$ and $\mathrm{NoCubeRoot1}(K)$ holds, let $\mathrm{InM1}(a,b)$ mean $a + b + 1 \neq 0$ and $(a,b) \notin \{(0,0), (1,1)\}$. Every $K$-graded isomorphism on $\mathrm{InM1}$ preserves the $9$ Hesse flexes in $\mathbb{P}^2(K(\theta))$ when $ab \neq 0$ (\texttt{pointCubic\_preserves\_flexes}). Crucially, the $216$-element Hessian group over $K(\theta)$ intersects $\mathrm{PGL}_3(K)$ solely in the $6$-element permutation group $S_3$ (\texttt{hessian\_rational\_is\_S3}).
+
+\begin{theorem}[Regime II Classification and Galois Descent; \texttt{M1\_rational\_iso\_iff}, \texttt{M1\_diag\_KForm}]
+Assume $\mathrm{char}\,K \neq 3$ and $\mathrm{NoCubeRoot1}(K)$. For all $(a,b), (a',b') \in \mathrm{InM1}(K)$:
+\[
+Q_{a,b,1}(K) \cong_K Q_{a',b',1}(K) \iff (a' = a \land b' = b) \;\lor\; (a' = b \land b' = a).
+\]
+Furthermore, for diagonal parameters $(a,a) \in \mathrm{InM1}(K)$ with $2a + 1 \neq 0$ and $a' := \frac{1-a}{2a+1} \in \mathrm{InM1}(K)$, we have $Q_{a,a,1}(K(\theta)) \cong_{K(\theta)} Q_{a',a',1}(K(\theta))$ (\texttt{gradedIso\_diag\_M1\_over\_KTheta}), yet $Q_{a,a,1}(K) \not\cong_K Q_{a',a',1}(K)$ whenever $2a^2 + 2a - 1 \neq 0$, yielding explicit nontrivial $K$-forms classified by $M_1(K)/S_2$.
+\end{theorem}
+
+\section{Formal Verification}
+
+The entire proof is formalized in \texttt{SklyaninClassification.lean} (6,392 lines, 823 audited declarations, Lean~\texttt{v4.36.0} core with zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, and only \texttt{[propext, Classical.choice, Quot.sound]}), cross-checked across $\mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_9, \mathbb{F}_{11}, \mathbb{F}_{121}$ and symbolic rings in \texttt{verify\_all\_checks.py}.
+
+\begin{thebibliography}{9}
+\bibitem{IyuduShkarin2021}
+N.~Iyudu and S.~Shkarin,
+``Isomorphism problem for three-generator Sklyanin algebras,''
+\texttt{arXiv:2108.06290}, 2021.
+
+\bibitem{OpenProblemBench2026}
+OpenProblemBench: Benchmarking AI on Open Problems in the Foundational Theoretical Sciences,
+\texttt{arXiv:2610.11118v1}, 2026 (\texttt{ORB-PHYS-69}).
+\end{thebibliography}
+
+\end{document}

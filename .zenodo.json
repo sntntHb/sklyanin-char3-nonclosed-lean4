@@ -1,0 +1,34 @@
+{
+  "title": "Complete Isomorphism Classification of Three-Generator Sklyanin Algebras in Characteristic 3 and Over Fields Without Cube Roots of Unity in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Complete machine-checked graded isomorphism classification of three-generator Sklyanin algebras Q_{p,q,r}(K) = K<x,y,z>/(rx^2+pyz+qzy, ry^2+pzx+qxz, rz^2+pxy+qyx) in the two open parameter-space regimes left by Iyudu and Shkarin (arXiv:2108.06290) and posed as ORB-PHYS-69 in OpenProblemBench (arXiv:2610.11118v1): (i) char K = 3, and (ii) char K != 3 with no nontrivial cube root of unity in K. Establishes degenerate-locus collapse, exact 1-dim representation separation across Main Stratum, Stratum A (r = 0), and Stratum B (p+q+r = 0), exact iff classifications for Stratum A (quantumPoly_iso_iff), char-3 Stratum B (char3_sum0_iso_iff), char-3 Main Stratum (char3_M1_iso_iff), Regime II Hesse group collapse to S_3 (hessian_rational_is_S3), Regime II Main Stratum classification (M1_rational_iso_iff), and explicit Galois descent K-form splitting relative to K(theta)/K (M1_diag_KForm). Formalized in pure Lean 4.36.0 core (SklyaninClassification.lean, 6,392 lines, 823 audited declarations, zero external imports, zero sorry, standard axioms [propext, Classical.choice, Quot.sound] only) with pure-stdlib Python checks (verify_all_checks.py).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Sklyanin algebra",
+    "noncommutative algebra",
+    "Artin-Schelter regular",
+    "characteristic 3",
+    "Hesse group",
+    "Galois descent",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2610.11118v1",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2108.06290",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}
