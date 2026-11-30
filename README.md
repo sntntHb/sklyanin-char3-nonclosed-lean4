@@ -1,5 +1,10 @@
 # Three-Generator Sklyanin Algebras: Complete Classification in Characteristic 3 & Non-Closed Fields (`ORB-PHYS-69` / `ARXC-30110`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24697859.svg)](https://doi.org/10.5281/zenodo.24697859)
+
+- **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24697859](https://doi.org/10.5281/zenodo.24697859) ([Record 24697859](https://zenodo.org/records/24697859))
+- **Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24697858](https://doi.org/10.5281/zenodo.24697858)
+
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** settling **ORB-PHYS-69** from **OpenProblemBench** (`ARXC-30110`, `arXiv:2610.11118v1`): complete explicit parameter-space classification of graded isomorphisms of three-generator Sklyanin algebras $`Q_{p,q,r}(K) = K\langle x,y,z\rangle/(r x^2 + p y z + q z y, \dots)`$ in both open regimes left by Iyudu and Shkarin (`arXiv:2108.06290`):
 
 1. **Regime I:** $`\mathrm{char}\,K = 3`$
