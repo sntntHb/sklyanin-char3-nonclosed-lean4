@@ -1,5 +1,7 @@
 # Three-Generator Sklyanin Algebras: Complete Classification in Characteristic 3 & Non-Closed Fields (`ORB-PHYS-69` / `ARXC-30110`)
 
+[![Verify Lean 4](https://github.com/sntntHb/sklyanin-char3-nonclosed-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/sklyanin-char3-nonclosed-lean4/actions/workflows/verify.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24697859.svg)](https://doi.org/10.5281/zenodo.24697859)
 
 - **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24697859](https://doi.org/10.5281/zenodo.24697859) ([Record 24697859](https://zenodo.org/records/24697859))
